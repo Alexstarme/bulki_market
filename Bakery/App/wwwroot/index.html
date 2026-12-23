@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff6c9">
+    <title>Булочная</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+    <header>
+        <strong><span class="bun" aria-hidden="true"></span>Булочная</strong>
+        <nav id="nav" style="display: none;">
+            <span>Роль: <b id="roleLabel"></b></span>
+            <button class="light" onclick="openCatalog()">Витрина</button>
+            <button id="btnAddProd" onclick="openProductForm()">Добавить товар</button>
+            <button id="btnCart" onclick="openCart()">Корзина</button>
+            <button id="btnOrders" onclick="openOrders()">Заказы</button>
+            <button class="light" onclick="logout()">Выйти</button>
+        </nav>
+    </header>
+    <main>
+        <p id="messageBox" class="message" role="status"></p>
+
+        <section id="loginScreen"><form onsubmit="event.preventDefault(); login()">
+            <h1>Авторизация</h1>
+            <label>Логин:
+                <input id="loginInput" autocomplete="username" placeholder="admin, manager или buyer">
+            </label>
+            <label>Пароль:
+                <input id="passwordInput" autocomplete="current-password" type="password" placeholder="Введите пароль">
+            </label>
+            <button type="submit">Войти</button></form>
+        </section>
+
+        <div id="catalogScreen" style="display: none;">
+            <h1>Свежая выпечка</h1>
+            <div class="filters">
+                <input id="searchInput" placeholder="Найти выпечку">
+                <input id="minPriceInput" type="number" placeholder="Цена от, ₽">
+                <input id="maxPriceInput" type="number" placeholder="Цена до, ₽">
+                <select id="sortSelect">
+                    <option value="false">Сначала дешевле</option>
+                    <option value="true">Сначала дороже</option>
+                </select>
+                <button onclick="loadProducts()">Найти</button>
+            </div>
+            <div id="productsGrid" class="grid"></div>
+        </div>
+
+        <section id="productFormScreen" style="display: none;">
+            <h2 id="formHeading">Товар</h2>
+            <input type="hidden" id="prodId" value="0">
+            <label>Название:
+                <input id="prodTitle" maxlength="80">
+            </label>
+            <label>Категория:
+                <select id="prodCategory">
+                    <option value="Хлеб">Хлеб</option>
+                    <option value="Пироги">Пироги</option>
+                    <option value="Сдоба">Сдоба</option>
+                </select>
+            </label>
+            <label>Цена, ₽:
+                <input id="prodPrice" step="0.01" min="0.01" type="number">
+            </label>
+            <label>Количество на складе, шт.
+                <input id="prodStock" type="number" min="0" max="2147483647" step="1" required>
+            </label>
+            <button onclick="saveProduct()">Сохранить</button>
+        </section>
+
+        <section id="addCartScreen" style="display: none;">
+            <h2 id="addTitle">Товар</h2>
+            <p>Цена: <b id="addPrice"></b> за штуку</p>
+            <input type="hidden" id="addProdId">
+            <label for="qtyInput">Количество, шт. <span id="qtyHint"></span></label>
+            <div class="quantity">
+                <button class="light" onclick="changeQty(-1)" aria-label="Уменьшить количество">−</button>
+                <input id="qtyInput" min="1" max="20" type="number" value="1" oninput="showSubtotal()">
+                <button class="light" onclick="changeQty(1)" aria-label="Увеличить количество">+</button>
+            </div>
+            <p id="subtotal" role="status"></p>
+            <button onclick="addToCart()">Добавить в корзину</button>
+        </section>
+
+        <div id="cartScreen" style="display: none;">
+            <h1>Корзина</h1>
+            <div id="cartList"></div>
+            <div id="cartFooter">
+                <h2>Итого: <span id="cartTotal">0</span> ₽</h2>
+                <p>Время самовывоза (с 08:00 до 19:30, каждые 30 минут):</p>
+                <div class="line">
+                    <input id="pickupInput" type="datetime-local" step="1800">
+                    <button onclick="checkout()">Оформить заказ</button>
+                </div>
+            </div>
+        </div>
+    
+        <div id="ordersScreen" style="display: none;">
+            <h1>Заказы</h1>
+            <div id="ordersList"></div>
+        </div>
+    </main>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>
